@@ -1,4 +1,4 @@
-import 'package:diplom_magister/feature/main_screen/main_screen.dart';
+import 'package:diplom_magister/core/router_config/router_config.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,6 +10,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Books recomendation', home: MainScreen());
+    return MaterialApp.router(
+      title: 'Books recomendation',
+      routerConfig: routerConfig,
+      theme: ThemeData.from(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
+      ),
+    );
   }
 }

@@ -28,7 +28,7 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       body: widgets[selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: Colors.green,
+        selectedItemColor: Colors.brown,
         items: items,
         currentIndex: selectedIndex,
         onTap: (value) {
