@@ -33,6 +33,12 @@ dependencies:
   json_annotation: ^4.12.0
   go_router: ^18.0.2
   bloc: ^9.2.1
+  provider: ^6.1.5+1
+
+  # For testing
+  mocktail: 1.0.4
+  bloc_test: 10.0.0
+  alchemist: 0.14.1
 
 
 dev_dependencies:

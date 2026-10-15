@@ -1,5 +1,7 @@
+import 'package:diplom_magister/core/di/di_container.dart';
 import 'package:diplom_magister/core/router_config/router_config.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,11 +12,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Books recomendation',
-      routerConfig: routerConfig,
-      theme: ThemeData.from(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
+    return Provider(
+      create: (BuildContext context) => DiContainer(),
+      child: MaterialApp.router(
+        title: 'Books recomendation',
+        routerConfig: routerConfig,
+        theme: ThemeData.from(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
+        ),
       ),
     );
   }
