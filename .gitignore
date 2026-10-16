@@ -49,3 +49,4 @@ app.*.map.json
 
 # Doct для агента
 docs
+AGENTS.md

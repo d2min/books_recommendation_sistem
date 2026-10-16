@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
-class BookInfo extends StatelessWidget {
-  const new({super.key});
+class BookInfoScreen extends StatelessWidget {
+  const BookInfoScreen({super.key});
+
+  static Widget getScreen() => const BookInfoScreen();
 
   @override
   Widget build(BuildContext context) {

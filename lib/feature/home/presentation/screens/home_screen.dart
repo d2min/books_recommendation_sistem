@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
-  const new({super.key});
+  const HomeScreen({super.key});
+
+  static Widget getScreen() => const HomeScreen();
 
   @override
   Widget build(BuildContext context) {

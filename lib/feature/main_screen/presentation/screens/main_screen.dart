@@ -1,10 +1,12 @@
-import 'package:diplom_magister/feature/books_line/book_line.dart';
-import 'package:diplom_magister/feature/home/home_screen.dart';
-import 'package:diplom_magister/feature/user_library/user_library.dart';
+import 'package:diplom_magister/feature/books_line/presentation/screens/books_line_screen.dart';
+import 'package:diplom_magister/feature/home/presentation/screens/home_screen.dart';
+import 'package:diplom_magister/feature/user_library/presentation/screens/user_library_screen.dart';
 import 'package:flutter/material.dart';
 
 class MainScreen extends StatefulWidget {
-  const new({super.key});
+  const MainScreen({super.key});
+
+  static Widget getScreen() => const MainScreen();
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -55,6 +57,10 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   void initWidgets() {
-    widgets = [HomeScreen(), UserLibrary(), BookLine()];
+    widgets = [
+      HomeScreen.getScreen(),
+      UserLibraryScreen.getScreen(),
+      BooksLineScreen.getScreen(),
+    ];
   }
 }

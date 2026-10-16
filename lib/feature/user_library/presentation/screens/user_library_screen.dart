@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
-class UserLibrary extends StatelessWidget {
-  const new({super.key});
+class UserLibraryScreen extends StatelessWidget {
+  const UserLibraryScreen({super.key});
+
+  static Widget getScreen() => const UserLibraryScreen();
 
   @override
   Widget build(BuildContext context) {

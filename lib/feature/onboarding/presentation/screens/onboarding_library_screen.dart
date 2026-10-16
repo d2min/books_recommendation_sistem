@@ -4,14 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class OnboardingLibraryPage extends StatefulWidget {
-  const OnboardingLibraryPage({super.key});
+class OnboardingLibraryScreen extends StatefulWidget {
+  const OnboardingLibraryScreen({super.key});
+
+  static Widget getScreen() => const OnboardingLibraryScreen();
 
   @override
-  State<OnboardingLibraryPage> createState() => _OnboardingLibraryPageState();
+  State<OnboardingLibraryScreen> createState() =>
+      _OnboardingLibraryScreenState();
 }
 
-class _OnboardingLibraryPageState extends State<OnboardingLibraryPage> {
+class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
   late TextEditingController _searchController;
 
   // todo заменить на БД

@@ -5,14 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class OnboardingCategoryPage extends StatefulWidget {
-  const OnboardingCategoryPage({super.key});
+class OnboardingCategoryScreen extends StatefulWidget {
+  const OnboardingCategoryScreen({super.key});
+
+  static Widget getScreen() => const OnboardingCategoryScreen();
 
   @override
-  State<OnboardingCategoryPage> createState() => _OnboardingCategoryPageState();
+  State<OnboardingCategoryScreen> createState() =>
+      _OnboardingCategoryScreenState();
 }
 
-class _OnboardingCategoryPageState extends State<OnboardingCategoryPage> {
+class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
   final Set<String> _selectedGenres = {};
 
   static const _genres = [

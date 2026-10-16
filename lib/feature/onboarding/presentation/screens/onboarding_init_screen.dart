@@ -5,8 +5,10 @@ import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class OnboardingInitPage extends StatelessWidget {
-  const OnboardingInitPage({super.key});
+class OnboardingInitScreen extends StatelessWidget {
+  const OnboardingInitScreen({super.key});
+
+  static Widget getScreen() => const OnboardingInitScreen();
 
   @override
   Widget build(BuildContext context) {
