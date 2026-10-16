@@ -15,7 +15,8 @@ class OnboardingLibraryScreen extends StatefulWidget {
 }
 
 class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
-  late TextEditingController _searchController;
+  TextEditingController? _searchController;
+  final Set<String> _addedBooks = {};
 
   // todo заменить на БД
   final List<String> _availableBooks = const [
@@ -30,14 +31,14 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
     'Солнечные зайчики',
   ];
 
-  final Set<String> _addedBooks = {};
-  final List<String> _lastAddedBook = [];
-
   @override
   void initState() {
     super.initState();
-
-    _searchController = TextEditingController();
+    // Загружаем выбранные книги из стейта
+    final selectedBooks = BlocProvider.of<StepCubit>(context)
+        .state
+        .selectedBooks;
+    _addedBooks.addAll(selectedBooks);
   }
 
   @override
@@ -52,7 +53,7 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
           IconButton(
             iconSize: 24,
             onPressed: () {
-              BlocProvider.of<StepCubit>(context).toInit();
+              BlocProvider.of<StepCubit>(context).goBack();
             },
             icon: const Icon(Icons.arrow_back_ios_new_rounded),
           ),
@@ -86,13 +87,8 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
             onSelected: (String book) {
               setState(() {
                 _addedBooks.add(book);
-
-                if (_lastAddedBook.length > 5) {
-                  _lastAddedBook.removeAt(0);
-                }
-
-                _lastAddedBook.add(book);
-                _searchController.clear();
+                BlocProvider.of<StepCubit>(context).addBook(book);
+                _searchController?.clear();
               });
             },
             fieldViewBuilder:
@@ -105,7 +101,7 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
                   _searchController = controller;
 
                   return TextField(
-                    controller: _searchController,
+                    controller: controller,
                     focusNode: focusNode,
                     decoration: const InputDecoration(
                       labelText: 'Название книги',
@@ -114,7 +110,7 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
                       border: OutlineInputBorder(),
                     ),
                     onSubmitted: (_) {
-                      _searchController.clear();
+                      controller.clear();
                     },
                   );
                 },
@@ -127,35 +123,44 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          if (_addedBooks.isEmpty)
-            SizedBox(
-              height: 200,
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 24),
-                  child: Text(
-                    'Пока ничего не добавлено',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+          Expanded(
+            child: _addedBooks.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: Text(
+                        'Пока ничего не добавлено',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
+                  )
+                : ListView(
+                    children: _addedBooks.toList().reversed.take(6).map((book) {
+                      return Card(
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        child: ListTile(
+                          leading: Icon(
+                            Icons.book,
+                            color: Theme.of(context).primaryColor,
+                          ),
+                          title: Text(book),
+                          trailing: IconButton(
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () {
+                              setState(() {
+                                _addedBooks.remove(book);
+                                BlocProvider.of<StepCubit>(context)
+                                    .removeBook(book);
+                              });
+                            },
+                          ),
+                        ),
+                      );
+                    }).toList(),
                   ),
-                ),
-              ),
-            )
-          else
-            ..._lastAddedBook.reversed.map((book) {
-              return Card(
-                margin: const EdgeInsets.symmetric(vertical: 4),
-                child: ListTile(
-                  leading: Icon(
-                    Icons.book,
-                    color: Theme.of(context).primaryColor,
-                  ),
-                  title: Text(book),
-                ),
-              );
-            }),
-          const Spacer(),
+          ),
           Row(
             children: [
               MainButton(
@@ -163,7 +168,8 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
                   if (_addedBooks.length > 5) {
                     context.pushReplacement('/home');
                   } else {
-                    BlocProvider.of<StepCubit>(context).toAddCategiry();
+                    BlocProvider.of<StepCubit>(context)
+                        .toAddCategories(skipLibrary: false);
                   }
                 },
                 text: 'Продолжить',

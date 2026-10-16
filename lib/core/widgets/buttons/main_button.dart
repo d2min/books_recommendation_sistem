@@ -20,7 +20,7 @@ class MainButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget button = DefaultButton(
-      onPressed: onPressed,
+      onPressed: isActive ? onPressed : null,
       text: text,
       buttonStyle: ElevatedButton.styleFrom(
         backgroundColor: isActive

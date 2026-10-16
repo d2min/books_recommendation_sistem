@@ -71,7 +71,7 @@ class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
             IconButton(
               iconSize: 24,
               onPressed: () {
-                BlocProvider.of<StepCubit>(context).toInit();
+                BlocProvider.of<StepCubit>(context).goBack();
               },
               icon: const Icon(Icons.arrow_back_ios_new_rounded),
             ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class DefaultButton extends StatelessWidget {
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final String? text;
   final Widget? child;
   final ButtonStyle buttonStyle;
