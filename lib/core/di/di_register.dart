@@ -2,6 +2,12 @@ import 'package:diplom_magister/core/di/di_container.dart';
 import 'package:diplom_magister/feature/home/data/datasource/home_remote_datasource.dart';
 import 'package:diplom_magister/feature/home/data/repository/home_repository_impl.dart';
 import 'package:diplom_magister/feature/home/domain/usecase/get_home_books_use_case.dart';
+import 'package:diplom_magister/feature/user_library/data/datasource/user_library_remote_datasource.dart';
+import 'package:diplom_magister/feature/user_library/data/repository/user_library_repository_impl.dart';
+import 'package:diplom_magister/feature/user_library/domain/usecase/complete_book_use_case.dart';
+import 'package:diplom_magister/feature/user_library/domain/usecase/get_user_library_books_use_case.dart';
+import 'package:diplom_magister/feature/user_library/domain/usecase/move_book_to_reading_use_case.dart';
+import 'package:diplom_magister/feature/user_library/domain/usecase/update_book_rating_use_case.dart';
 
 class DiRegister {
   const DiRegister();
@@ -11,6 +17,9 @@ class DiRegister {
 
     //? DataSourceImpl
     diContainer.register<HomeRemoteDataSourceImpl>(HomeRemoteDataSourceImpl());
+    diContainer.register<UserLibraryRemoteDataSourceImpl>(
+      UserLibraryRemoteDataSourceImpl(),
+    );
 
     //? RepositoryImpl
     diContainer.register<HomeRepositoryImpl>(
@@ -18,11 +27,36 @@ class DiRegister {
         remoteDataSource: diContainer.get<HomeRemoteDataSourceImpl>(),
       ),
     );
+    diContainer.register<UserLibraryRepositoryImpl>(
+      UserLibraryRepositoryImpl(
+        remoteDataSource: diContainer.get<UserLibraryRemoteDataSourceImpl>(),
+      ),
+    );
 
     //? UserCase
     diContainer.register<GetHomeBooksUseCase>(
       GetHomeBooksUseCase(
         repository: diContainer.get<HomeRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<GetUserLibraryBooksUseCase>(
+      GetUserLibraryBooksUseCase(
+        repository: diContainer.get<UserLibraryRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<MoveBookToReadingUseCase>(
+      MoveBookToReadingUseCase(
+        repository: diContainer.get<UserLibraryRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<CompleteBookUseCase>(
+      CompleteBookUseCase(
+        repository: diContainer.get<UserLibraryRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<UpdateBookRatingUseCase>(
+      UpdateBookRatingUseCase(
+        repository: diContainer.get<UserLibraryRepositoryImpl>(),
       ),
     );
 

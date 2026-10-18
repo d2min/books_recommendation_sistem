@@ -59,8 +59,8 @@ class _MainScreenState extends State<MainScreen> {
   void initWidgets() {
     widgets = [
       HomeScreen.getScreen(),
-      UserLibraryScreen.getScreen(),
       BooksLineScreen.getScreen(),
+      UserLibraryScreen.getScreen(),
     ];
   }
 }
