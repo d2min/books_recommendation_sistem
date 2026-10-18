@@ -2,7 +2,6 @@ import 'package:diplom_magister/core/widgets/buttons/main_button.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/step_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class OnboardingLibraryScreen extends StatefulWidget {
   const OnboardingLibraryScreen({super.key});
@@ -165,12 +164,8 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
             children: [
               MainButton(
                 onPressed: () {
-                  if (_addedBooks.length > 5) {
-                    context.pushReplacement('/home');
-                  } else {
-                    BlocProvider.of<StepCubit>(context)
-                        .toAddCategories(skipLibrary: false);
-                  }
+                  BlocProvider.of<StepCubit>(context)
+                      .toAddCategories(skipLibrary: false);
                 },
                 text: 'Продолжить',
                 isActive: _addedBooks.isNotEmpty,

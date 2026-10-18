@@ -40,7 +40,7 @@ class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
   bool get _canContinue => _selectedGenres.length > 3;
 
   void _onContinue() {
-    context.pushReplacement('/home');
+    context.pushReplacement('/');
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
