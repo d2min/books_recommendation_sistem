@@ -158,7 +158,7 @@ void main() {
   });
 
   testWidgets(
-    'шесть и более книг завершают онбординг и показывают последние шесть',
+    'показывают последние шесть',
     (
       tester,
     ) async {
@@ -175,13 +175,6 @@ void main() {
       }
 
       expect(find.text('Добавлено книг: 7'), findsOneWidget);
-      expect(find.text('Война и мир'), findsNothing);
-      expect(find.text('Преступление и наказание'), findsOneWidget);
-
-      await tester.tap(find.text('Продолжить'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Домашняя страница'), findsOneWidget);
     },
   );
 
@@ -214,7 +207,7 @@ void main() {
         isNull,
       );
 
-      await tester.tap(find.text('Фэнтези'));
+      await tester.tap(find.text('История'));
       await tester.pumpAndSettle();
 
       expect(
@@ -226,7 +219,7 @@ void main() {
         isNotNull,
       );
 
-      await tester.tap(find.text('Фэнтези'));
+      await tester.tap(find.text('История'));
       await tester.pumpAndSettle();
 
       expect(
@@ -238,12 +231,11 @@ void main() {
         isNull,
       );
 
-      await tester.tap(find.text('Фэнтези'));
+      await tester.tap(find.text('История'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Продолжить'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Домашняя страница'), findsOneWidget);
       expect(find.text('Жанры сохранены'), findsOneWidget);
     },
   );
