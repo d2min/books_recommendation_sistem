@@ -1,4 +1,5 @@
 import 'package:diplom_magister/core/di/di_container.dart';
+import 'package:diplom_magister/core/di/di_register.dart';
 import 'package:diplom_magister/core/router_config/router_config.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,8 +15,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Provider(
-      create: (BuildContext context) => DiContainer(),
+    return Provider<DiContainer>(
+      create: (BuildContext context) => DiRegister.initRegister(),
       child: MaterialApp.router(
         title: 'Books recomendation',
         routerConfig: routerConfig,

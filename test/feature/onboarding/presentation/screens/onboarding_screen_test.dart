@@ -1,3 +1,5 @@
+import 'package:diplom_magister/core/di/di_container.dart';
+import 'package:diplom_magister/core/di/di_register.dart';
 import 'package:diplom_magister/feature/home/presentation/screens/home_screen.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/step_cubit.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/screens/onboarding_screen.dart';
@@ -5,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import 'mock.dart';
 import '../../../../core/get_test_widget.dart';
@@ -19,17 +22,24 @@ void main() {
           builder: (context, state) => const OnboardingScreen(),
         ),
         GoRoute(
+          path: '/',
+          builder: (context, state) => HomeScreen.getScreen(),
+        ),
+        GoRoute(
           path: '/home',
-          builder: (context, state) => const HomeScreen(),
+          builder: (context, state) => HomeScreen.getScreen(),
         ),
       ],
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      getTestWidget(
-        child: const OnboardingScreen(),
-        blocs: [BlocProvider<StepCubit>(create: (_) => StepCubit())],
-        routerConfig: router,
+      Provider<DiContainer>(
+        create: (_) => DiRegister.initRegister(),
+        child: getTestWidget(
+          child: const OnboardingScreen(),
+          blocs: [BlocProvider<StepCubit>(create: (_) => StepCubit())],
+          routerConfig: router,
+        ),
       ),
     );
     await tester.pumpAndSettle();
