@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
     return Provider<DiContainer>(
       create: (BuildContext context) => DiRegister.initRegister(),
       child: MaterialApp.router(
-        title: 'Books recomendation',
+        title: 'Книжный мир',
         routerConfig: routerConfig,
         theme: ThemeData.from(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
