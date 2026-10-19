@@ -9,10 +9,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc({
     required this.getHomeBooksUseCase,
   }) : super(HomeState.loading()) {
-    on<HomeEventLoad>(loadBooks);
+    on<HomeEventLoad>(onLoad);
   }
 
-  Future<void> loadBooks(
+  Future<void> onLoad(
     HomeEventLoad event,
     Emitter emit,
   ) async {
