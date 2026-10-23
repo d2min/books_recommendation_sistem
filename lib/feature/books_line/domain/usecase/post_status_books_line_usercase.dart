@@ -7,5 +7,6 @@ class PostStatusBooksLineUsecase {
     required this.booksLineRepository,
   });
 
-  Future<void> call() => booksLineRepository.setStatus();
+  Future<void> call({required bool isInterested}) =>
+      booksLineRepository.setStatus(isInterested: isInterested);
 }

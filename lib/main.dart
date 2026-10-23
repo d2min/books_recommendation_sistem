@@ -20,9 +20,16 @@ class MyApp extends StatelessWidget {
       child: MaterialApp.router(
         title: 'Книжный мир',
         routerConfig: routerConfig,
-        theme: ThemeData.from(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
-        ),
+        theme:
+            ThemeData.from(
+              colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
+            ).copyWith(
+              cardTheme: CardThemeData(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+            ),
       ),
     );
   }

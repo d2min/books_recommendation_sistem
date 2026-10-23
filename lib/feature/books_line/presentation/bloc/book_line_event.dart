@@ -1,8 +1,12 @@
 sealed class BooksLineEvent {
   const BooksLineEvent();
 
-  factory BooksLineEvent.load() => BooksLineEventLoad();
-  factory BooksLineEvent.loadMore() => BooksLineEventLoadMore();
+  factory BooksLineEvent.load() => const BooksLineEventLoad();
+  factory BooksLineEvent.loadMore() => const BooksLineEventLoadMore();
+  factory BooksLineEvent.setStatus({required bool isInterested}) =>
+      BooksLineEventSetStatus(isInterested: isInterested);
+  factory BooksLineEvent.animationCompleted() =>
+      const BooksLineEventAnimationCompleted();
 }
 
 class BooksLineEventLoad extends BooksLineEvent {
@@ -14,5 +18,11 @@ class BooksLineEventLoadMore extends BooksLineEvent {
 }
 
 class BooksLineEventSetStatus extends BooksLineEvent {
-  const BooksLineEventSetStatus();
+  final bool isInterested;
+
+  const BooksLineEventSetStatus({required this.isInterested});
+}
+
+class BooksLineEventAnimationCompleted extends BooksLineEvent {
+  const BooksLineEventAnimationCompleted();
 }

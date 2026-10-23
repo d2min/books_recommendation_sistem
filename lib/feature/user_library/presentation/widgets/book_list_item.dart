@@ -34,11 +34,11 @@ class BookListItem extends StatelessWidget {
           onLongPress: onLongPress,
           onTapUp: (_) => onPressCancel(),
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 520),
+            duration: const Duration(milliseconds: 320),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
               color: isHighlighted
-                  ? Colors.green.withValues(alpha: 0.4)
+                  ? Theme.of(context).colorScheme.secondary.withAlpha(100)
                   : Colors.transparent,
             ),
             padding: const EdgeInsets.symmetric(vertical: 10),
@@ -103,12 +103,19 @@ class _BookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = Theme.of(context).colorScheme.primary;
+    final secondary = Theme.of(context).colorScheme.onPrimary;
 
     if (imageUrl.isEmpty) {
       return DecoratedBox(
         decoration: BoxDecoration(
           color: primary,
           borderRadius: BorderRadius.circular(12),
+        ),
+        child: Center(
+          child: Icon(
+            Icons.menu_book,
+            color: secondary,
+          ),
         ),
       );
     }

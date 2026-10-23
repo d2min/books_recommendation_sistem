@@ -6,12 +6,16 @@ class BookLineDto {
   final String author;
   final String category;
   final String? coverUrl;
+  final int year;
+  final double rating;
 
   const BookLineDto({
     required this.id,
     required this.title,
     required this.author,
     required this.category,
+    required this.year,
+    required this.rating,
     this.coverUrl,
   });
 
@@ -20,6 +24,8 @@ class BookLineDto {
     title: title,
     author: author,
     category: category,
+    year: year,
+    rating: rating,
     coverUrl: coverUrl,
   );
 }

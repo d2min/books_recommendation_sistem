@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 final GoRouter routerConfig = GoRouter(
-  initialLocation: '/onboarding',
+  initialLocation: '/',
   routes: <RouteBase>[
     GoRoute(
       path: '/',

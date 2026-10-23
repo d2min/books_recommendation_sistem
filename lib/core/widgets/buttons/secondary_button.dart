@@ -6,6 +6,7 @@ class SecondaryButton extends StatelessWidget {
   final String? text;
   final Widget? child;
   final bool isEpended;
+  final bool isActive;
 
   const SecondaryButton({
     super.key,
@@ -13,18 +14,23 @@ class SecondaryButton extends StatelessWidget {
     this.child,
     this.text,
     this.isEpended = true,
+    this.isActive = true,
   }) : assert(child != null || text != null);
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final Widget button = DefaultButton(
-      onPressed: onPressed,
+      onPressed: isActive ? onPressed : null,
       text: text,
       buttonStyle: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        side: const BorderSide(color: Colors.brown, width: 1),
+        backgroundColor: colorScheme.surface,
+        foregroundColor: colorScheme.onSurface,
+        side: BorderSide(color: colorScheme.outline),
       ),
-      textStyle: TextStyle(color: Colors.brown, fontSize: 20),
+      textStyle: Theme.of(context).textTheme.titleMedium!.copyWith(
+        color: colorScheme.onSurface,
+      ),
       child: child,
     );
 

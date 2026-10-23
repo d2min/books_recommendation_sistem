@@ -27,7 +27,7 @@ class BooksLineRepositoryImpl implements BooksLineRepository {
   }
 
   @override
-  Future<void> setStatus() async {
-    await booksLineRemoteDatasource.setStatus();
+  Future<void> setStatus({required bool isInterested}) async {
+    await booksLineRemoteDatasource.setStatus(isInterested: isInterested);
   }
 }

@@ -145,7 +145,7 @@ class _UserLibraryScreenState extends State<UserLibraryScreen> {
   };
 
   void _highlightBook(Book book) {
-    if (book.status == BookStatus.reading && _highlightedBookId != book.id) {
+    if (_highlightedBookId != book.id) {
       setState(() => _highlightedBookId = book.id);
     }
   }

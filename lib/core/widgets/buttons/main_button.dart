@@ -19,15 +19,22 @@ class MainButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final Widget button = DefaultButton(
       onPressed: isActive ? onPressed : null,
       text: text,
       buttonStyle: ElevatedButton.styleFrom(
         backgroundColor: isActive
-            ? Theme.of(context).primaryColor
-            : Theme.of(context).primaryColor.withAlpha(50),
+            ? colorScheme.primary
+            : colorScheme.surfaceContainerHighest,
+        foregroundColor: isActive
+            ? colorScheme.onPrimary
+            : colorScheme.onSurfaceVariant,
       ),
-      textStyle: TextStyle(color: Colors.white, fontSize: 20),
+      textStyle: theme.textTheme.titleMedium!.copyWith(
+        color: isActive ? colorScheme.onPrimary : colorScheme.onSurfaceVariant,
+      ),
       child: child,
     );
 

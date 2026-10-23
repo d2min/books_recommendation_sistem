@@ -1,4 +1,9 @@
 import 'package:diplom_magister/core/di/di_container.dart';
+import 'package:diplom_magister/feature/books_line/data/datasource/books_line_remote_datasource.dart';
+import 'package:diplom_magister/feature/books_line/data/repository/books_line_repository_impl.dart';
+import 'package:diplom_magister/feature/books_line/domain/usecase/get_books_line_usecase.dart';
+import 'package:diplom_magister/feature/books_line/domain/usecase/get_more_books_line_usecase.dart';
+import 'package:diplom_magister/feature/books_line/domain/usecase/post_status_books_line_usercase.dart';
 import 'package:diplom_magister/feature/home/data/datasource/home_remote_datasource.dart';
 import 'package:diplom_magister/feature/home/data/repository/home_repository_impl.dart';
 import 'package:diplom_magister/feature/home/domain/usecase/get_home_books_use_case.dart';
@@ -16,12 +21,21 @@ class DiRegister {
     final DiContainer diContainer = DiContainer();
 
     //? DataSourceImpl
+    diContainer.register<BooksLineRemoteDatasourceImpl>(
+      BooksLineRemoteDatasourceImpl(),
+    );
     diContainer.register<HomeRemoteDataSourceImpl>(HomeRemoteDataSourceImpl());
     diContainer.register<UserLibraryRemoteDataSourceImpl>(
       UserLibraryRemoteDataSourceImpl(),
     );
 
     //? RepositoryImpl
+    diContainer.register<BooksLineRepositoryImpl>(
+      BooksLineRepositoryImpl(
+        booksLineRemoteDatasource: diContainer
+            .get<BooksLineRemoteDatasourceImpl>(),
+      ),
+    );
     diContainer.register<HomeRepositoryImpl>(
       HomeRepositoryImpl(
         remoteDataSource: diContainer.get<HomeRemoteDataSourceImpl>(),
@@ -34,6 +48,21 @@ class DiRegister {
     );
 
     //? UserCase
+    diContainer.register<GetBooksLineUsecase>(
+      GetBooksLineUsecase(
+        booksLineRepository: diContainer.get<BooksLineRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<GetMoreBooksLineUsecase>(
+      GetMoreBooksLineUsecase(
+        booksLineRepository: diContainer.get<BooksLineRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<PostStatusBooksLineUsecase>(
+      PostStatusBooksLineUsecase(
+        booksLineRepository: diContainer.get<BooksLineRepositoryImpl>(),
+      ),
+    );
     diContainer.register<GetHomeBooksUseCase>(
       GetHomeBooksUseCase(
         repository: diContainer.get<HomeRepositoryImpl>(),
