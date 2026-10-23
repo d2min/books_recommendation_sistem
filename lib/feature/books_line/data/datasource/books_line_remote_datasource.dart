@@ -23,7 +23,7 @@ class BooksLineRemoteDatasourceImpl implements BooksLineRemoteDatasource {
       category: 'Научная фантастика',
       year: 1966,
       rating: 4.8,
-      coverUrl: 'https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.pinterest.com%2Fenotur%2F%25D0%25BE%25D0%25B1%25D0%25BB%25D0%25BE%25D0%25B6%25D0%25BA%25D0%25B8-%25D0%25BA%25D0%25BD%25D0%25B8%25D0%25B3%2F&ved=0CBcQjRxqFwoTCKDj0_P8z5cDFQAAAAAdAAAAABA4&opi=89978449',
+      coverUrl: 'https://i.pinimg.com/736x/29/e9/0f/29e90fbcac66748657516eb12f85832c.jpg',
     ),
     BookLineDto(
       id: 'line-book-3',

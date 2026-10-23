@@ -11,6 +11,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       title: 'Краткая история почти всего на свете',
       author: 'Билл Брайсон',
       category: 'Научпоп',
+      coverUrl: 'https://i.pinimg.com/736x/29/e9/0f/29e90fbcac66748657516eb12f85832c.jpg',
     ),
     HomeBookDto(
       id: 'book-2',

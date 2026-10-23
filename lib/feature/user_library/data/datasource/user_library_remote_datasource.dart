@@ -36,7 +36,7 @@ class UserLibraryRemoteDataSourceImpl implements UserLibraryRemoteDataSource {
     ),
     const UserLibraryBookDto(
       id: 'library-book-3',
-      imageUrl: '',
+      imageUrl: 'https://i.pinimg.com/736x/29/e9/0f/29e90fbcac66748657516eb12f85832c.jpg',
       title: 'Преступление и наказание',
       genre: 'Классика',
       rating: 0,
