@@ -1,5 +1,6 @@
 import 'package:diplom_magister/feature/user_library/domain/entities/book.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class BookListItem extends StatelessWidget {
   final Book book;
@@ -33,6 +34,9 @@ class BookListItem extends StatelessWidget {
           onLongPressCancel: onPressCancel,
           onLongPress: onLongPress,
           onTapUp: (_) => onPressCancel(),
+          onTap: () {
+            context.go('/book-info/1');
+          },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 320),
             decoration: BoxDecoration(

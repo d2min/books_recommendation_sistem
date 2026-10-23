@@ -1,3 +1,4 @@
+import 'package:diplom_magister/feature/book_info/presentation/screens/book_info_screen.dart';
 import 'package:diplom_magister/feature/main_screen/presentation/screens/main_screen.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,14 @@ final GoRouter routerConfig = GoRouter(
       builder: (BuildContext context, GoRouterState state) {
         return MainScreen.getScreen();
       },
+      routes: [
+        GoRoute(
+          path: '/book-info/:id',
+          builder: (BuildContext context, GoRouterState state) {
+            return BookInfoScreen.getScreen();
+          },
+        ),
+      ],
     ),
     GoRoute(
       path: '/onboarding',

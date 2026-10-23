@@ -1,5 +1,6 @@
 import 'package:diplom_magister/feature/home/domain/entities/book.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class BookCarousel extends StatefulWidget {
   final List<Book> books;
@@ -101,7 +102,7 @@ class _BookCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          // todo: implement navigation to book details
+          context.go('/book-info/1');
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

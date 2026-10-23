@@ -28,7 +28,7 @@ class UserLibraryRemoteDataSourceImpl implements UserLibraryRemoteDataSource {
     ),
     const UserLibraryBookDto(
       id: 'library-book-2',
-      imageUrl: '',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/ru/1/10/Обложка_книги_%22Наваждения%22%2C_Макс_Фрай.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=original',
       title: 'Дюна',
       genre: 'Научная фантастика',
       rating: 0,

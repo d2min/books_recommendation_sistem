@@ -1,4 +1,9 @@
 import 'package:diplom_magister/core/di/di_container.dart';
+import 'package:diplom_magister/feature/book_info/data/datasource/book_info_datasource.dart';
+import 'package:diplom_magister/feature/book_info/data/repository/book_info_repository_impl.dart';
+import 'package:diplom_magister/feature/book_info/domain/usecase/add_to_library_book_info_usercase.dart';
+import 'package:diplom_magister/feature/book_info/domain/usecase/get_book_info_user_case.dart';
+import 'package:diplom_magister/feature/book_info/domain/usecase/set_rate_book_info_user_case.dart';
 import 'package:diplom_magister/feature/books_line/data/datasource/books_line_remote_datasource.dart';
 import 'package:diplom_magister/feature/books_line/data/repository/books_line_repository_impl.dart';
 import 'package:diplom_magister/feature/books_line/domain/usecase/get_books_line_usecase.dart';
@@ -28,6 +33,7 @@ class DiRegister {
     diContainer.register<UserLibraryRemoteDataSourceImpl>(
       UserLibraryRemoteDataSourceImpl(),
     );
+    diContainer.register<BookInfoDatasourceImpl>(BookInfoDatasourceImpl());
 
     //? RepositoryImpl
     diContainer.register<BooksLineRepositoryImpl>(
@@ -44,6 +50,11 @@ class DiRegister {
     diContainer.register<UserLibraryRepositoryImpl>(
       UserLibraryRepositoryImpl(
         remoteDataSource: diContainer.get<UserLibraryRemoteDataSourceImpl>(),
+      ),
+    );
+    diContainer.register<BookInfoRepositoryImpl>(
+      BookInfoRepositoryImpl(
+        bookInfoDatasourceImpl: diContainer.get<BookInfoDatasourceImpl>(),
       ),
     );
 
@@ -86,6 +97,21 @@ class DiRegister {
     diContainer.register<UpdateBookRatingUseCase>(
       UpdateBookRatingUseCase(
         repository: diContainer.get<UserLibraryRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<AddToLibraryBookInfoUserCase>(
+      AddToLibraryBookInfoUserCase(
+        bookInfoRepository: diContainer.get<BookInfoRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<SetRateBookInfoUserCase>(
+      SetRateBookInfoUserCase(
+        bookInfoRepository: diContainer.get<BookInfoRepositoryImpl>(),
+      ),
+    );
+    diContainer.register<GetBookInfoUserCase>(
+      GetBookInfoUserCase(
+        bookInfoRepository: diContainer.get<BookInfoRepositoryImpl>(),
       ),
     );
 

@@ -15,6 +15,7 @@ class BooksLineRemoteDatasourceImpl implements BooksLineRemoteDatasource {
       category: 'Современная проза',
       year: 2015,
       rating: 4.6,
+      coverUrl: 'https://upload.wikimedia.org/wikipedia/ru/1/10/Обложка_книги_%22Наваждения%22%2C_Макс_Фрай.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=original',
     ),
     BookLineDto(
       id: 'line-book-2',

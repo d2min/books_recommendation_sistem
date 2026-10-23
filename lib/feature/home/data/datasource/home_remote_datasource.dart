@@ -18,6 +18,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       title: 'Там, где раки поют',
       author: 'Делия Оуэнс',
       category: 'Роман',
+      coverUrl: 'https://upload.wikimedia.org/wikipedia/ru/1/10/Обложка_книги_%22Наваждения%22%2C_Макс_Фрай.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=original',
     ),
     HomeBookDto(
       id: 'book-3',
