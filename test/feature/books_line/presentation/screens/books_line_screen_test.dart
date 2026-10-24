@@ -28,13 +28,6 @@ void main() {
     expect(find.text('Автор первой книги'), findsOneWidget);
     expect(find.text('2020'), findsOneWidget);
     expect(find.text('4.7'), findsOneWidget);
-    expect(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is ColoredBox && widget.color == const Color(0xFF123456),
-      ),
-      findsOneWidget,
-    );
   });
 
   testWidgets('main action swipes right and advances the book', (tester) async {

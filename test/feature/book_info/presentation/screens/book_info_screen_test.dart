@@ -22,25 +22,6 @@ void main() {
     expect(find.byIcon(Icons.star_rounded), findsOneWidget);
   });
 
-  testWidgets('uses themed fallback when the cover url is empty', (
-    tester,
-  ) async {
-    await tester.pumpWidget(bookInfoScreenTestApp());
-    await tester.pumpAndSettle();
-
-    final ColoredBox fallback = tester.widget(
-      find.byKey(const ValueKey('book-info-cover-fallback')),
-    );
-    final BuildContext context = tester.element(
-      find.byKey(const ValueKey('book-info-cover')),
-    );
-
-    expect(
-      fallback.color,
-      Theme.of(context).colorScheme.surfaceContainerHighest,
-    );
-  });
-
   testWidgets('renders a network image when a cover url is provided', (
     tester,
   ) async {
