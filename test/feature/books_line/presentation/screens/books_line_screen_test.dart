@@ -28,10 +28,17 @@ void main() {
     expect(find.text('Автор первой книги'), findsOneWidget);
     expect(find.text('2020'), findsOneWidget);
     expect(find.text('4.7'), findsOneWidget);
+    final BuildContext cardContext = tester.element(
+      find.byKey(const ValueKey('books-line-book-card')),
+    );
+    final Color expectedBackgroundColor = Theme.of(cardContext)
+        .colorScheme
+        .primary;
+
     expect(
       find.byWidgetPredicate(
         (widget) =>
-            widget is ColoredBox && widget.color == const Color(0xFF123456),
+            widget is ColoredBox && widget.color == expectedBackgroundColor,
       ),
       findsOneWidget,
     );

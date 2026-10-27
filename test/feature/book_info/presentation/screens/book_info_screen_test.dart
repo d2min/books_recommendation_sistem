@@ -25,15 +25,24 @@ void main() {
   testWidgets('uses themed fallback when the cover url is empty', (
     tester,
   ) async {
-    await tester.pumpWidget(bookInfoScreenTestApp());
-    await tester.pumpAndSettle();
+    const BookInfoEntity book = BookInfoEntity(
+      title: 'Книга без обложки',
+      category: 'Роман',
+      author: 'Автор',
+      publishDate: '12.03.2024',
+      text: 'Описание книги',
+      rating: 4.5,
+    );
 
-    final ColoredBox fallback = tester.widget(
-      find.byKey(const ValueKey('book-info-cover-fallback')),
+    await tester.pumpWidget(
+      MaterialApp(home: BookInfoCover(book: book)),
     );
-    final BuildContext context = tester.element(
-      find.byKey(const ValueKey('book-info-cover')),
+
+    final Finder fallbackFinder = find.byKey(
+      const ValueKey('book-info-cover-fallback'),
     );
+    final ColoredBox fallback = tester.widget(fallbackFinder);
+    final BuildContext context = tester.element(fallbackFinder);
 
     expect(
       fallback.color,
