@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/router_config/routes.dart';
 import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/widgets/buttons/main_button.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/step_cubit.dart';
@@ -41,7 +42,7 @@ class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
   bool get _canContinue => _selectedGenres.length > 3;
 
   void _onContinue() {
-    context.pushReplacement('/');
+    context.pushReplacement(Routes.homeRoute.path);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

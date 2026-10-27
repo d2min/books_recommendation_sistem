@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/router_config/routes.dart';
 import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/feature/home/domain/entities/book.dart';
 import 'package:flutter/material.dart';
@@ -103,7 +104,9 @@ class _BookCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          context.go('/book-info/1');
+          context.go(
+            Routes.bookInfoRoute.location(pathParameters: {'id': '1'}),
+          );
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
