@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/feature/book_info/domain/entities/book_info_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -89,7 +90,7 @@ class _CoverMetadata extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme;
+    final textTheme = Theme.of(context).textTheme;
     final Color textColor = Theme.of(context).colorScheme.onInverseSurface;
 
     return Column(
@@ -101,14 +102,13 @@ class _CoverMetadata extends StatelessWidget {
         Text(
           label,
           textAlign: textAlignment,
-          style: textStyle.labelMedium?.copyWith(color: textColor),
+          style: textTheme.labelMediumMedium.copyWith(color: textColor),
         ),
         Text(
           value,
           textAlign: textAlignment,
-          style: textStyle.titleMedium?.copyWith(
+          style: textTheme.titleMediumSemiBold.copyWith(
             color: textColor,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/feature/home/domain/entities/book.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -119,22 +120,20 @@ class _BookCard extends StatelessWidget {
                       book.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMediumBold,
                     ),
                     Spacer(),
                     Text(
                       book.author,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium,
+                      style: theme.textTheme.bodyMediumRegular,
                     ),
                     Text(
                       book.category,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
+                      style: theme.textTheme.bodySmallRegular.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

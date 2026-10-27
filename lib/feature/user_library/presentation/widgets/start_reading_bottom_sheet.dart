@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class StartReadingBottomSheet extends StatelessWidget {
@@ -20,7 +21,7 @@ class StartReadingBottomSheet extends StatelessWidget {
             children: [
               Text(
                 'Вы уже читаете?',
-                style: Theme.of(context).textTheme.titleMedium,
+                style: Theme.of(context).textTheme.titleMediumRegular,
               ),
               const SizedBox(height: 18),
               TextButton(

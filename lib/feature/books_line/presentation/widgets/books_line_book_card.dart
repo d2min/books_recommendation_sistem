@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/feature/books_line/domain/entities/book_line_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -47,9 +48,8 @@ class BooksLineBookCard extends StatelessWidget {
                     key: const ValueKey('books-line-book-title'),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.headlineMedium?.copyWith(
+                    style: theme.textTheme.headlineMediumBold.copyWith(
                       color: theme.colorScheme.onPrimary,
-                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -58,7 +58,7 @@ class BooksLineBookCard extends StatelessWidget {
                     key: const ValueKey('books-line-book-author'),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(
+                    style: theme.textTheme.titleMediumRegular.copyWith(
                       color: theme.colorScheme.onPrimary,
                     ),
                   ),
@@ -70,9 +70,8 @@ class BooksLineBookCard extends StatelessWidget {
                       Text(
                         '${book.year}',
                         key: const ValueKey('books-line-book-year'),
-                        style: theme.textTheme.titleMedium?.copyWith(
+                        style: theme.textTheme.titleMediumSemiBold.copyWith(
                           color: theme.colorScheme.onPrimary,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       Row(
@@ -86,9 +85,8 @@ class BooksLineBookCard extends StatelessWidget {
                           Text(
                             book.rating.toStringAsFixed(1),
                             key: const ValueKey('books-line-book-rating'),
-                            style: theme.textTheme.titleMedium?.copyWith(
+                            style: theme.textTheme.titleMediumSemiBold.copyWith(
                               color: theme.colorScheme.onPrimary,
-                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],

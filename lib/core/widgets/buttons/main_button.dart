@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/widgets/buttons/default_button.dart';
 import 'package:flutter/material.dart';
 
@@ -32,7 +33,7 @@ class MainButton extends StatelessWidget {
             ? colorScheme.onPrimary
             : colorScheme.onSurfaceVariant,
       ),
-      textStyle: theme.textTheme.titleMedium!.copyWith(
+      textStyle: theme.textTheme.titleMediumRegular.copyWith(
         color: isActive ? colorScheme.onPrimary : colorScheme.onSurfaceVariant,
       ),
       child: child,

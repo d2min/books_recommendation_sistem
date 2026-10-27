@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/widgets/buttons/main_button.dart';
 import 'package:diplom_magister/core/widgets/buttons/secondary_button.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/step_cubit.dart';
@@ -11,6 +12,8 @@ class OnboardingInitScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Center(
@@ -18,17 +21,17 @@ class OnboardingInitScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Spacer(flex: 3),
-            const Text(
+            Text(
               'Добро пожаловть',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight(700)),
+              style: textTheme.headlineMediumBold,
               textAlign: TextAlign.center,
             ),
             SizedBox(
               height: 20,
             ),
-            const Text(
+            Text(
               'У вас есть домашняя библиотека книг ?',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight(700)),
+              style: textTheme.title20Bold,
               textAlign: TextAlign.center,
             ),
             const Spacer(flex: 3),

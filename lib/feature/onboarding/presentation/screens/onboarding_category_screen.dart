@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/widgets/buttons/main_button.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/step_cubit.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/widgets/onboarding_tag_chip.dart';
@@ -51,7 +52,7 @@ class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
         content: Center(
           child: Text(
             'Жанры сохранены',
-            style: TextStyle(fontSize: 14),
+            style: Theme.of(context).textTheme.bodyMediumRegular,
           ),
         ),
       ),
@@ -85,15 +86,13 @@ class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
                       const SizedBox(height: 8),
                       Text(
                         'Что вам интересно?',
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: theme.textTheme.headlineSmallExtraBold,
                       ),
                       const SizedBox(height: 6),
                       Text(
                         'Выберите жанры и форматы, чтобы мы подобрали '
                         'идеальные книги для вас.',
-                        style: theme.textTheme.bodyMedium?.copyWith(
+                        style: theme.textTheme.bodyMediumRegular.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -103,11 +102,10 @@ class _OnboardingCategoryScreenState extends State<OnboardingCategoryScreen> {
                         duration: Durations.medium1,
                         child: Text(
                           'Категорий ${_selectedGenres.length} / 4',
-                          style: TextStyle(
-                            fontWeight: FontWeight(600),
+                          style: theme.textTheme.bodyMediumSemiBold.copyWith(
                             color: _selectedGenres.length < 4
-                                ? Colors.red
-                                : Colors.green,
+                                ? theme.colorScheme.error
+                                : theme.colorScheme.tertiary,
                           ),
                         ),
                       ),

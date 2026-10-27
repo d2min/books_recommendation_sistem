@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/widgets/buttons/default_button.dart';
 import 'package:flutter/material.dart';
 
@@ -28,7 +29,7 @@ class SecondaryButton extends StatelessWidget {
         foregroundColor: colorScheme.onSurface,
         side: BorderSide(color: colorScheme.outline),
       ),
-      textStyle: Theme.of(context).textTheme.titleMedium!.copyWith(
+      textStyle: Theme.of(context).textTheme.titleMediumRegular.copyWith(
         color: colorScheme.onSurface,
       ),
       child: child,

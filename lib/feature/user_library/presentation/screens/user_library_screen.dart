@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/di/di_provider.dart';
 import 'package:diplom_magister/feature/user_library/domain/entities/book.dart';
 import 'package:diplom_magister/feature/user_library/domain/usecase/complete_book_use_case.dart';
@@ -56,9 +57,7 @@ class _UserLibraryScreenState extends State<UserLibraryScreen> {
                 unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
                 indicatorColor: theme.colorScheme.primary,
                 dividerColor: Colors.transparent,
-                labelStyle: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                labelStyle: theme.textTheme.titleSmallSemiBold,
                 tabs: const [
                   Tab(text: 'Читаю'),
                   Tab(text: 'Хочу'),
@@ -130,7 +129,7 @@ class _UserLibraryScreenState extends State<UserLibraryScreen> {
         },
         child: Text(
           'Не удалось загрузить библиотеку. Повторить?',
-          style: theme.textTheme.bodyMedium?.copyWith(
+          style: theme.textTheme.bodyMediumRegular.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),

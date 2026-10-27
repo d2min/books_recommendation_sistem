@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/di/di_provider.dart';
 import 'package:diplom_magister/feature/book_info/domain/entities/book_info_entity.dart';
 import 'package:diplom_magister/feature/book_info/domain/usecase/get_book_info_user_case.dart';
@@ -56,7 +57,7 @@ class BookInfoScreen extends StatelessWidget {
                 child: Text(
                   message,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge,
+                  style: theme.textTheme.bodyLargeRegular,
                 ),
               ),
             },

@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/feature/book_info/domain/entities/book_info_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -18,8 +19,7 @@ class BookInfoHeading extends StatelessWidget {
             key: const ValueKey('book-info-title'),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w700,
+            style: theme.textTheme.headlineSmallBold.copyWith(
               color: theme.colorScheme.onSurface,
             ),
           ),
@@ -31,9 +31,8 @@ class BookInfoHeading extends StatelessWidget {
             book.category,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.labelLarge?.copyWith(
+            style: theme.textTheme.labelLargeBold.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.bold,
             ),
           ),
           backgroundColor: theme.colorScheme.surfaceContainerHighest,

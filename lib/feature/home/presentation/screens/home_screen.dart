@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/di/di_provider.dart';
 import 'package:diplom_magister/feature/home/domain/usecase/get_home_books_use_case.dart';
 import 'package:diplom_magister/feature/home/presentation/bloc/home_bloc/home_bloc.dart';
@@ -38,16 +39,13 @@ class HomeScreen extends StatelessWidget {
             children: [
               Text(
                 greeting,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+                style: theme.textTheme.headlineSmallExtraBold,
               ),
               const SizedBox(height: 10),
               Text(
                 'Подходящие новинки недели',
-                style: theme.textTheme.titleMedium?.copyWith(
+                style: theme.textTheme.titleMediumRegular.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
               const SizedBox(height: 24),

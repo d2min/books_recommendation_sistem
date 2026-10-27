@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/di/di_provider.dart';
 import 'package:diplom_magister/feature/books_line/domain/usecase/get_books_line_usecase.dart';
 import 'package:diplom_magister/feature/books_line/domain/usecase/get_more_books_line_usecase.dart';
@@ -49,7 +50,7 @@ class BooksLineScreen extends StatelessWidget {
                 child: Text(
                   message,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge,
+                  style: Theme.of(context).textTheme.bodyLargeRegular,
                 ),
               ),
             },

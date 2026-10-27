@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingTagChip extends StatelessWidget {
@@ -41,12 +42,12 @@ class OnboardingTagChip extends StatelessWidget {
           children: [
             Text(
               emoji,
-              style: const TextStyle(fontSize: 16),
+              style: theme.textTheme.body16Regular,
             ),
             const SizedBox(width: 6),
             Text(
               label,
-              style: theme.textTheme.labelLarge?.copyWith(
+              style: theme.textTheme.labelLargeMedium.copyWith(
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 color: isSelected
                     ? theme.colorScheme.onPrimaryContainer

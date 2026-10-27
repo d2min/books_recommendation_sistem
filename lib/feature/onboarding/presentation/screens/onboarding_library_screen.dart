@@ -1,3 +1,4 @@
+import 'package:diplom_magister/core/style/app_text_styles.dart';
 import 'package:diplom_magister/core/widgets/buttons/main_button.dart';
 import 'package:diplom_magister/feature/onboarding/presentation/bloc/step_cubit/step_cubit.dart';
 import 'package:flutter/material.dart';
@@ -63,9 +64,7 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
               const SizedBox(width: 8),
               Text(
                 'Добавлено книг: ${_addedBooks.length}',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: theme.textTheme.titleMediumSemiBold,
               ),
             ],
           ),
@@ -117,7 +116,7 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
           const SizedBox(height: 16),
           Text(
             'Последние 6 добавленные книги:',
-            style: theme.textTheme.titleSmall?.copyWith(
+            style: theme.textTheme.titleSmallMedium.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -129,7 +128,7 @@ class _OnboardingLibraryScreenState extends State<OnboardingLibraryScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 24),
                       child: Text(
                         'Пока ничего не добавлено',
-                        style: theme.textTheme.bodyMedium?.copyWith(
+                        style: theme.textTheme.bodyMediumRegular.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
