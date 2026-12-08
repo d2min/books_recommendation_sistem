@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+agent.md
+
+# Generated preprocessing cache
+/preprocessing/export/openlibrary_cache.json
+
+# Generated LightGCN checkpoints and embeddings
+dataset
+models/datasets/
+models/lightGCN_v1/epoch/
+models/lightGCN_v1/content_embeddings.pt
+models/lightGCN_v1/final_collab_embeddings.pt
