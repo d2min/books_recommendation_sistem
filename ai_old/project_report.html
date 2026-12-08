@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Обзор проекта подготовки данных и рекомендательной системы книг">
+  <title>Обзор проекта — рекомендательная система книг</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #596a81;
+      --paper: #f4f7fb;
+      --card: #fff;
+      --line: #dce5ef;
+      --blue: #1768ac;
+      --blue-soft: #e8f2fc;
+      --green: #18794e;
+      --amber: #946200;
+      --shadow: 0 12px 32px rgb(22 43 70 / 7%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #0c4778; }
+    .hero {
+      padding: 64px max(24px, calc((100% - 1120px) / 2)) 56px;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgb(101 184 255 / 28%), transparent 36%),
+        linear-gradient(125deg, #10243d, #174d7a 68%, #1768ac);
+    }
+    .eyebrow { margin: 0 0 12px; color: #b9ddff; font-size: .83rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: 0; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.035em; }
+    .hero p { max-width: 760px; margin: 20px 0 0; color: #e4f1ff; font-size: 1.08rem; }
+    .hero .stamp { margin-top: 24px; color: #bfdbf6; font-size: .9rem; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 34px; max-width: 1160px; margin: 34px auto 80px; padding: 0 20px; }
+    nav {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    nav strong { display: block; margin-bottom: 10px; }
+    nav a { display: block; padding: 6px 0; color: var(--muted); font-size: .92rem; text-decoration: none; }
+    nav a:hover { color: var(--blue); }
+    main { min-width: 0; }
+    section { margin-bottom: 28px; padding: 30px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    h2 { margin: 0 0 18px; font-size: 1.55rem; line-height: 1.25; }
+    h3 { margin: 24px 0 8px; font-size: 1.08rem; }
+    p { margin: 10px 0; }
+    .lead { color: var(--muted); font-size: 1.04rem; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+    .metric { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; }
+    .metric b { display: block; color: var(--blue); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.25; }
+    .metric span { display: block; margin-top: 6px; color: var(--muted); font-size: .88rem; }
+    .callout { margin: 18px 0; padding: 14px 17px; border-left: 4px solid var(--blue); border-radius: 8px; background: var(--blue-soft); }
+    .callout.warning { border-left-color: #cf8b00; background: #fff7e5; }
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; margin: 24px 0; }
+    .flow div { position: relative; min-height: 110px; padding: 15px 13px; border: 1px solid #c9dced; border-radius: 12px; background: #f6fbff; }
+    .flow div:not(:last-child)::after { position: absolute; z-index: 1; top: 40%; right: -13px; content: "→"; color: var(--blue); font-size: 1.3rem; font-weight: 700; }
+    .flow b { display: block; margin-bottom: 5px; }
+    .flow span { color: var(--muted); font-size: .88rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: .94rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #314760; background: #f3f7fb; font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    code { padding: 2px 5px; border-radius: 5px; background: #eef3f8; font-size: .91em; overflow-wrap: anywhere; }
+    pre { overflow-x: auto; margin: 12px 0; padding: 16px; border-radius: 10px; background: #12243a; color: #ecf5ff; font-size: .88rem; line-height: 1.55; }
+    pre code { padding: 0; background: transparent; color: inherit; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .pill { display: inline-block; margin: 3px 4px 3px 0; padding: 3px 9px; border-radius: 99px; background: #edf3fa; color: #344b65; font-size: .82rem; }
+    figure { margin: 18px 0 4px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 7px; }
+    figcaption { margin-top: 9px; color: var(--muted); font-size: .88rem; }
+    .small { color: var(--muted); font-size: .91rem; }
+    .ok { color: var(--green); font-weight: 700; }
+    .caution { color: var(--amber); font-weight: 700; }
+    footer { padding: 10px 0 0; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; }
+      nav div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .hero { padding: 44px 22px; }
+      section { padding: 21px; }
+      .flow { grid-template-columns: 1fr; }
+      .flow div { min-height: 0; }
+      .flow div:not(:last-child)::after { top: auto; right: 16px; bottom: -19px; content: "↓"; }
+      .grid-2 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Обзор исходного кода и сохранённых артефактов</p>
+    <h1>Проект рекомендательной системы книг</h1>
+    <p>Что находится в каталоге, как очищаются данные, как обучается NCF-модель и что можно заключить по уже сохранённым результатам.</p>
+    <p class="stamp">Сформировано по состоянию проекта на 9 ноября 2026 года</p>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Содержание отчёта">
+      <strong>В отчёте</strong>
+      <div>
+        <a href="#summary">Краткий вывод</a>
+        <a href="#data">Данные</a>
+        <a href="#pipeline">Как работает</a>
+        <a href="#model">Модель и оценка</a>
+        <a href="#structure">Структура каталога</a>
+        <a href="#results">Сохранённые результаты</a>
+        <a href="#run">Как запустить</a>
+        <a href="#limits">Ограничения</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="summary">
+        <h2>Краткий вывод</h2>
+        <p class="lead">Это исследовательский проект рекомендательной системы книг: он использует уже подготовленные Parquet-данные, проверяет их, создаёт разбиение train/validation/test, обучает NCF-модель и предоставляет CLI для оценки и выдачи рекомендаций.</p>
+        <div class="metrics">
+          <div class="metric"><b>37,56 млн</b><span>оценок в подготовленной выборке</span></div>
+          <div class="metric"><b>958 821</b><span>пользователь с оценками</span></div>
+          <div class="metric"><b>325 135</b><span>книг в подготовленном каталоге</span></div>
+          <div class="metric"><b>0,01205%</b><span>плотность user–book матрицы</span></div>
+        </div>
+        <p>По сохранённым артефактам видно, что подготовка данных и обучение уже запускались. Полная модель обучалась на GPU, а генерация top-K-рекомендаций реализована отдельной CLI-командой. Это набор исследовательских скриптов и артефактов, а не готовый пользовательский веб-сервис: интерфейса, API или серверного слоя в изученном каталоге нет.</p>
+        <div class="callout">
+          <b>Ключевая оговорка.</b> В артефактах есть validation-метрики обучения, но нет сохранённого <code>eval_test.json</code>. Поэтому приведённый RMSE — результат на validation, а не подтверждённое качество на test.
+        </div>
+      </section>
+
+      <section id="data">
+        <h2>Какие данные есть</h2>
+        <p>Рабочий вход рекомендательной системы — уже подготовленные Parquet-файлы. Файл <code>ratings.sqlite</code> сохранён в каталоге проекта, но текущий pipeline его не читает; состав его таблиц в рамках этого отчёта не проверялся.</p>
+        <table>
+          <thead><tr><th>Набор</th><th>Строк</th><th>Состав / назначение</th></tr></thead>
+          <tbody>
+            <tr><td><code>ratings_cleaned.parquet</code></td><td>37 559 536</td><td>Оценки, бинарный <code>label</code>, исходные ID и плотные <code>user_idx</code>/<code>book_idx</code></td></tr>
+            <tr><td><code>books_cleaned.parquet</code></td><td>325 135</td><td>Ключ, название, автор, страницы, средний рейтинг и дата публикации</td></tr>
+            <tr><td>Mapping-файлы</td><td>958 821 пользователей; 325 135 книг</td><td>Pickle-маппинги исходных ID в уже существующие индексы</td></tr>
+            <tr><td><code>ratings_sample_20000.xlsx</code></td><td>20 000 в названии файла</td><td>Отдельная выборка для просмотра, не обучающий вход</td></tr>
+          </tbody>
+        </table>
+        <p>Подготовленные данные и mapping-файлы находятся в одном каталоге <code>ai_learniing_scripts/cleaned_data/</code>. Пайплайн читает эти готовые данные и не содержит шага повторной очистки исходной SQLite-базы.</p>
+
+        <h3>Структура записей и доступные поля</h3>
+        <p>Основная таблица — журнал взаимодействий «пользователь оценил книгу»: одна строка описывает одну пару пользователя и книги. В каталоге книг хранится отдельная запись на <code>book_key</code>; <code>user_key</code> и <code>book_key</code> связывают оценку с исходными объектами, а плотные индексы используются для обучения модели.</p>
+        <table>
+          <thead><tr><th>Файл</th><th>Поле</th><th>Тип</th><th>Что означает</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="7"><code>ratings_cleaned.parquet</code></td><td><code>rating_key</code></td><td><code>int64</code></td><td>Уникальный ключ записи; проверки показывают согласованный возрастающий порядок, но поле не является подтверждённой датой/временем.</td></tr>
+            <tr><td><code>user_key</code></td><td><code>int32</code></td><td>Исходный идентификатор пользователя.</td></tr>
+            <tr><td><code>book_key</code></td><td><code>int32</code></td><td>Исходный идентификатор оценённой книги.</td></tr>
+            <tr><td><code>rating</code></td><td><code>int8</code></td><td>Явная пользовательская оценка от 1 до 5; это целевая величина regression-модели.</td></tr>
+            <tr><td><code>label</code></td><td><code>int8</code></td><td>Производная бинарная метка: 1 для оценок ≥ 4, иначе 0. Стандартное обучение на оценках использует <code>rating</code>, а не эту метку.</td></tr>
+            <tr><td><code>user_idx</code></td><td><code>int32</code></td><td>Плотный индекс пользователя от 0 до 958 820 для embedding-таблицы.</td></tr>
+            <tr><td><code>book_idx</code></td><td><code>int32</code></td><td>Плотный индекс книги от 0 до 325 134 для embedding-таблицы.</td></tr>
+            <tr><td rowspan="6"><code>books_cleaned.parquet</code></td><td><code>book_key</code></td><td><code>int32</code></td><td>Исходный идентификатор книги; связь с оценками и ключами в <code>book_mapping.pkl</code>.</td></tr>
+            <tr><td><code>title</code></td><td>строка</td><td>Название книги.</td></tr>
+            <tr><td><code>author</code></td><td>строка</td><td>Автор, если указан в каталоге.</td></tr>
+            <tr><td><code>pages</code></td><td><code>int32</code></td><td>Число страниц.</td></tr>
+            <tr><td><code>average_rating</code></td><td><code>float32</code></td><td>Числовое поле среднего рейтинга в каталоге.</td></tr>
+            <tr><td><code>published_date</code></td><td><code>float64</code></td><td>Числовое поле даты публикации; его единицы и исходный формат в отчёте данных не указаны.</td></tr>
+          </tbody>
+        </table>
+        <p><code>user_mapping.pkl</code> связывает исходный <code>user_key</code> с плотным <code>user_idx</code>; <code>book_mapping.pkl</code> делает то же для <code>book_key</code> и <code>book_idx</code>. В проверенной подготовленной структуре нет отдельной таблицы профилей пользователей: демографические и другие пользовательские признаки не представлены. Поля каталога книг служат для отображения рекомендаций, но стандартная NCF-модель использует только индексы пользователей и книг.</p>
+        <div class="callout">
+          <b>Связь таблиц.</b> Строка оценки ссылается на пользователя через <code>user_key</code>/<code>user_idx</code> и на книгу через <code>book_key</code>/<code>book_idx</code>. Проверка подтвердила соответствие mappings, отсутствие пропусков в основных полях и повторов пары пользователь–книга.
+        </div>
+
+        <h3>Что установлено проверкой данных</h3>
+        <ul>
+          <li>Итоговые индексы пользователей и книг плотные, начинаются с нуля; mapping-файлы согласованы с таблицей оценок.</li>
+          <li>После очистки нет пропусков в критических колонках и повторов пары пользователь–книга.</li>
+          <li>На пользователя приходится от 10 до 100 взаимодействий: медиана 29, среднее около 39,17. На книгу — от 10 до 187 424: медиана 22.</li>
+          <li>Порядок <code>rating_key</code> признан пригодным как детерминированный временной порядок: ключ уникален, монотонен в файле и внутри пользователя. Это вывод диагностик проекта, а не внешняя проверка смысла поля.</li>
+          <li>Оценки положительно смещены: 5 — 16 088 870; 4 — 12 514 759; 3 — 6 541 767; 2 — 1 704 908; 1 — 709 232. Следовательно, около 76,1% наблюдаемых оценок — 4 или 5.</li>
+        </ul>
+        <p class="small">Плотность 0,01205% рассчитана после фильтрации: это 37,56 млн наблюдаемых пар среди всех комбинаций 958 821 пользователя и 325 135 книг. Матрица остаётся разреженной, несмотря на k-core.</p>
+      </section>
+
+      <section id="pipeline">
+        <h2>Как проект работает</h2>
+        <div class="flow" aria-label="Этапы работы">
+          <div><b>1. Готовые данные</b><span>Parquet оценок/книг и mappings</span></div>
+          <div><b>2. Инспекция</b><span>Схемы, индексы, качество, порядок ключа</span></div>
+          <div><b>3. Разбиение</b><span>Leave-one-out по пользователям</span></div>
+          <div><b>4. Обучение</b><span>NCF regression и validation</span></div>
+          <div><b>5. Применение</b><span>Test-оценка и top-K рекомендации</span></div>
+        </div>
+
+        <h3>1. Проверка готовых данных</h3>
+        <p><a href="ai_learniing_scripts/recommendation_system/src/inspect_data.py"><code>src/inspect_data.py</code></a> проверяет схемы и диапазоны значений, плотность индексов, соответствие mappings, повторы пар и признаки порядка <code>rating_key</code>. Здесь нет скрипта очистки SQLite или сохранённых EDA-графиков; статистика в этом отчёте взята из сохранённого <code>data_report.json</code>.</p>
+
+        <h3>2. Разбиение без пересечения между выборками</h3>
+        <p><a href="ai_learniing_scripts/recommendation_system/src/data/split.py"><code>src/data/split.py</code></a> по умолчанию использует leave-one-out: предпоследнее взаимодействие пользователя попадает в validation, последнее — в test, остальные — в train. Порядок задаётся по <code>rating_key</code> с детерминированным tie-break по <code>book_idx</code>. Сохранённое разбиение содержит 35 641 894 train, 958 821 validation и 958 821 test строк.</p>
+        <p>Рядом пишется <code>meta.json</code> с размером каждой части, SHA-256, режимом и описанием порядка. Перед обучением, оценкой и рекомендациями код сверяет контрольные суммы файлов. Дополнительно доступны global time split 80/10/10 и random split; у random split явно отмечен риск временной утечки.</p>
+
+        <h3>3. Обучение</h3>
+        <p><a href="ai_learniing_scripts/recommendation_system/src/train.py"><code>src/train.py</code></a> загружает подготовленные индексы, создаёт DataLoader и учит модель на train, выбирая checkpoint по метрике validation. Поддержаны AMP на CUDA, gradient clipping, планировщик learning rate, early stopping и resume только с тем же самым split. Есть отдельный smoke-режим для короткой проверки запуска.</p>
+      </section>
+
+      <section id="model">
+        <h2>Модель, оценки и рекомендации</h2>
+        <h3>NCF (Neural Collaborative Filtering)</h3>
+        <p>Стандартная конфигурация использует embedding размерности 64 для пользователя и книги, отдельные смещения, глобальное среднее и MLP <code>128 → 64 → 32 → 1</code> (первый слой получает конкатенацию двух 64-мерных векторов). Всего в сохранённой модели 83 484 151 параметр, подавляющая часть — embeddings пользователей и книг.</p>
+        <p>По умолчанию задача — регрессия пользовательской оценки с MSE и выходом, ограничиваемым диапазоном 1–5 при оценке/рекомендациях. Есть упрощённый вариант <code>mf_only</code>. Реализована и альтернативная ranking-цель: положительные оценки 4–5 против случайно выбранных не наблюдавшихся пар с BCE. Это отдельный режим с отдельной ranking-головой; наличие кода не означает, что он использовался в сохранённом полном запуске.</p>
+        <div class="callout">
+          <b>Какие признаки видит модель.</b> Только индексы пользователя и книги через embeddings. <code>label</code>, название, автор, страницы, дата и другие метаданные не участвуют в оценке; метаданные используются лишь для добавления названия/автора в файл рекомендаций.
+        </div>
+        <h3>Оценка</h3>
+        <p><a href="ai_learniing_scripts/recommendation_system/src/evaluate.py"><code>src/evaluate.py</code></a> считает для регрессии RMSE/MAE и сравнивает с простым baseline — средним train-рейтингом. Для ранжирования использует полный каталог книг, встречавшихся в train, исключает просмотренные книги и считает Recall, Precision, NDCG, MRR и HitRate при K=5, 10, 20. Полный каталог оценивается ограниченными плитками, а не полной user×book матрицей.</p>
+        <p><a href="ai_learniing_scripts/recommendation_system/src/recommend.py"><code>src/recommend.py</code></a> принимает исходный <code>user_key</code> или файл пользователей, исключает книги из истории и записывает top-K в CSV или JSON. Для неизвестного пользователя по умолчанию выдаётся cold-start ошибка; fallback по популярности нужно разрешить явно флагом <code>--fallback-popular</code>.</p>
+        <p class="small">Оценки в данных MNAR: это наблюдения о книгах, которые пользователи уже выбрали и оценили. Поэтому предсказание оценки на наблюдаемых взаимодействиях и качество ранжирования всего каталога — разные задачи; сами метрики не доказывают причинное предпочтение.</p>
+      </section>
+
+      <section id="structure">
+        <h2>Структура каталога</h2>
+        <table>
+          <thead><tr><th>Путь</th><th>Роль</th></tr></thead>
+          <tbody>
+            <tr><td><code>ratings.sqlite</code></td><td>Сохранённый файл; текущий Python pipeline его не использует.</td></tr>
+            <tr><td><code>ratings_sample_20000.xlsx</code></td><td>Отдельный файл выборки для просмотра.</td></tr>
+            <tr><td><code>ai_learniing_scripts/task.md</code></td><td>Исходное задание и контекст разработки.</td></tr>
+            <tr><td><code>ai_learniing_scripts/cleaned_data/</code></td><td>Подготовленные Parquet с оценками и книгами, mappings в pickle.</td></tr>
+            <tr><td><code>ai_learniing_scripts/recommendation_system/src/</code></td><td>Python-пакет для инспекции, split, модели, обучения, оценки и рекомендаций.</td></tr>
+            <tr><td><code>ai_learniing_scripts/recommendation_system/configs/</code></td><td>YAML-конфигурации обучения.</td></tr>
+            <tr><td><code>ai_learniing_scripts/recommendation_system/artifacts/</code></td><td>Отчёт данных, split, checkpoints, история обучения и пример рекомендаций.</td></tr>
+            <tr><td><code>ai_learniing_scripts/recommendation_system/tests/</code></td><td>Синтетические тесты модели, данных и метрик.</td></tr>
+          </tbody>
+        </table>
+        <p>Основные документы и исходники: <a href="ai_learniing_scripts/recommendation_system/README.md">README рекомендательной системы</a>, <a href="ai_learniing_scripts/recommendation_system/artifacts/data_report.md">отчёт инспекции данных</a>, <a href="ai_learniing_scripts/task.md">задание проекта</a>, <a href="ai_learniing_scripts/recommendation_system/src/models/ncf.py">модель NCF</a> и <a href="ai_learniing_scripts/recommendation_system/src/data/split.py">разбиение данных</a>.</p>
+        <p class="small">В текущей структуре нет прежних скриптов очистки SQLite и построения EDA-графиков. Для работы с датасетом используются готовые файлы в <code>ai_learniing_scripts/cleaned_data/</code>.</p>
+      </section>
+
+      <section id="results">
+        <h2>Что уже запускалось</h2>
+        <table>
+          <thead><tr><th>Артефакт</th><th>Что подтверждает</th></tr></thead>
+          <tbody>
+            <tr><td><code>artifacts/data_report.json</code></td><td>Размеры, схемы, распределения, плотность индексов, уникальность и проверка порядка rating_key.</td></tr>
+            <tr><td><code>artifacts/split/meta.json</code></td><td>Leave-one-out split на 37,56 млн взаимодействий с сохранёнными SHA-256.</td></tr>
+            <tr><td><code>artifacts/run_smoke_gpu/</code></td><td>Smoke на GPU: 100 тыс. train-строк, две эпохи; лучший validation RMSE 0,9647.</td></tr>
+            <tr><td><code>artifacts/run_ncf_full/</code></td><td>Полный GPU run с конфигурацией до 10 эпох; в журнале сохранено 6 эпох. Лучший validation RMSE 0,8409 на 3-й эпохе; далее сработал early stopping.</td></tr>
+            <tr><td><code>artifacts/recommendations_smoke.csv</code></td><td>Пример top-10 рекомендаций для одного пользователя с предсказанными оценками и метаданными книг.</td></tr>
+          </tbody>
+        </table>
+        <p>Manifest полного запуска сообщает CUDA, 83 484 151 параметр и пик использования GPU-памяти около 1,57 GiB. Продолжительность каждой из шести эпох — примерно 25–27 минут на записанной среде.</p>
+        <div class="callout warning">
+          <b>Интерпретация результатов.</b> Значение 0,8409 — минимум validation RMSE, а не test RMSE. При этом train loss продолжал снижаться, а validation RMSE после третьей эпохи рос; это может указывать на переобучение. Чтобы заявлять качество рекомендаций, следует запустить <code>src.evaluate</code> на сохранённом <code>best.pt</code> и сохранить/изучить test-отчёт с baseline и ranking-метриками. Наличие CSV рекомендаций само по себе качество не доказывает.
+        </div>
+        <p>В папке тестов есть проверки split без пересечения, блокировки seen items, ручного расчёта ranking-метрик, forward/state-dict модели и семплирования негативов. Согласно README, это синтетические тесты; они не заменяют smoke/full-проверку на фактических данных.</p>
+      </section>
+
+      <section id="run">
+        <h2>Как воспроизвести основные этапы</h2>
+        <h3>Инспекция, обучение и рекомендации</h3>
+        <p>Команды ниже выполняются из <code>ai_learniing_scripts\recommendation_system</code>. Установить зависимости следует из <code>requirements.txt</code> согласно README, затем:</p>
+        <pre><code>python -m src.inspect_data --data-dir ..\cleaned_data --artifacts-dir artifacts
+python -m src.data.split --input ..\cleaned_data\ratings_cleaned.parquet --output-dir artifacts\split --mode leave_one_out --seed 42 --report artifacts\data_report.json
+python -m src.train --config configs\default.yaml --data-dir artifacts\split --artifacts-dir artifacts\run_smoke_rerun --smoke
+python -m src.train --config configs\default.yaml --data-dir artifacts\split --artifacts-dir artifacts\run_ncf_rerun
+python -m src.evaluate --model artifacts\run_ncf_rerun\best.pt --data-dir artifacts\split --artifacts-dir artifacts\run_ncf_rerun
+python -m src.recommend --model artifacts\run_ncf_rerun\best.pt --data-dir ..\cleaned_data --split-dir artifacts\split --user-key 12345 --top-k 10 --output artifacts\recommendations.csv</code></pre>
+        <p>Подготовленные данные и split уже сохранены, поэтому очистку или перестроение датасета выполнять не нужно. Перед полным обучением рекомендуется smoke-запуск. Указанные имена <code>run_smoke_rerun</code> и <code>run_ncf_rerun</code> создают новые каталоги и не перезаписывают сохранённый результат <code>run_ncf_full</code>. Тестовый evaluation в рамках обновления отчёта не запускался.</p>
+      </section>
+
+      <section id="limits">
+        <h2>Ограничения и следующие шаги</h2>
+        <ul>
+          <li><b>Нет подтверждённых test-метрик.</b> Выполнить evaluation на <code>best.pt</code>, изучить и сохранить <code>eval_test.json</code>; сравнить RMSE/MAE с train-mean baseline, а также Recall/NDCG/coverage на test.</li>
+          <li><b>Cold start не решён.</b> Коллаборативная модель хранит embeddings только известных пользователей/книг. Популярность может быть явным fallback, но не полноценной персонализацией.</li>
+          <li><b>Сильная разреженность и перекос популярности.</b> Книги получают от 10 до 187 тыс. оценок; метрики и рекомендации могут быть смещены в сторону часто оцениваемых книг.</li>
+          <li><b>Ограниченные признаки.</b> Метаданные каталога сейчас не используются моделью. Контентные признаки могли бы помочь новым и редким объектам, но требуют отдельного дизайна эксперимента.</li>
+          <li><b>Порядок ключа — гипотеза данных.</b> Проверки подтверждают согласованный порядок <code>rating_key</code>, однако не гарантируют, что поле соответствует реальному времени события.</li>
+          <li><b>Воспроизводимость окружения.</b> В сохранённых артефактах зафиксированы версии Python/PyTorch и seed. При новом запуске нужно сохранить ту же версию входов/split и конфигурацию; пути в старом <code>meta.json</code> могут указывать на исходную машину.</li>
+          <li><b>Проверка кода.</b> Изучены актуальная структура, исходники и сохранённые результаты. Запуск тестов остановился до выполнения: в доступном Python 3.14 не установлен <code>pytest</code>; обучение и test-evaluation повторно не запускались.</li>
+        </ul>
+        <div class="callout">
+          <b>Итог.</b> В очищенной структуре остались готовый датасет, воспроизводимый пайплайн обучения NCF и пример инференса. Обучение и рекомендации уже запускались, но сохранённые validation-результаты не заменяют независимую test-оценку. Для пользовательского продукта в рассматриваемом Python-проекте также нет слоя приложения и сценариев эксплуатации.
+        </div>
+      </section>
+
+      <footer>
+        Отчёт построен по актуальным файлам и сохранённым артефактам текущего каталога. Ссылки на документы и исходники рассчитаны на сохранение HTML рядом с папкой <code>ai_learniing_scripts/</code>.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

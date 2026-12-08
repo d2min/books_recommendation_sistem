@@ -1,0 +1,10 @@
+ai_old/ratings.sqlite
+ai/preprocessing/export/books_metadata.csv
+ai/preprocessing/export/Books.csv
+ai/preprocessing/export/interactions.csv
+ai/preprocessing/export/ISBN_mapping.csv
+ai/preprocessing/export/Ratings.csv
+ai/preprocessing/export/Users.csv
+ai_old/ratings_sample_20000.xlsx
+ai_old/cleaned_data/books_cleaned.parquet
+ai_old/cleaned_data/ratings_cleaned.parquet

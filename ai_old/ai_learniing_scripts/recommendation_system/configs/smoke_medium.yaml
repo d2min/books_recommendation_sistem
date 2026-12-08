@@ -1,0 +1,31 @@
+seed: 42
+model:
+  name: ncf
+  embedding_dim: 64
+  dropout: 0.15
+training:
+  objective: regression
+  epochs: 5
+  batch_size: 4096
+  gradient_accumulation_steps: 1
+  learning_rate: 0.001
+  embedding_learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 0
+  log_every_steps: 500
+  patience: 3
+  max_grad_norm: 1.0
+  scheduler: plateau
+  amp: true
+  loss: mse
+  negatives_per_positive: 4
+  popularity_weight: 0.0
+data:
+  train_file: train.parquet
+  val_file: val.parquet
+  test_file: test.parquet
+  smoke_rows: 5000000
+evaluation:
+  k_values: [5, 10, 20]
+  max_ranking_users: 5000
+  relevance_policy: implicit
